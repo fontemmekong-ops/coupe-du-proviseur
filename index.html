@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupe du Proviseur | LYCEE BILINGUE D’EBONE — Version 3</title>
+<style>
+:root{--navy:#06291f;--green:#087447;--gold:#e4b84f;--bg:#f1f5f2;--ink:#182b23;--muted:#66756d;--line:#dce5df;--white:#fff;--red:#a43b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:radial-gradient(ellipse at 80% 15%,#176e4b 0%,transparent 42%),linear-gradient(120deg,#041d17,#0b4933 62%,#09291f);color:#fff;padding:22px max(18px,calc((100% - 1150px)/2));border-bottom:4px solid var(--gold);position:relative;overflow:hidden}header:after{content:'';position:absolute;inset:auto -5% -65px 40%;height:130px;border:1px solid #e4b84f55;border-radius:50%;transform:rotate(-8deg);pointer-events:none}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:17px}.crest{width:82px;height:92px;flex:none;filter:drop-shadow(0 5px 8px #0006)}.header-copy{min-width:0}.header-copy h1{font-size:clamp(25px,5vw,42px);letter-spacing:1.2px;text-shadow:0 3px 14px #0007}.header-copy p{letter-spacing:2px;font-weight:750}.motto{color:#f1d88f;font-family:Georgia,serif;font-style:italic;font-size:14px;margin-top:7px}
+.kicker{font-size:11px;letter-spacing:2px;color:#e5d18d;font-weight:800}h1{font-size:clamp(25px,5vw,38px);margin:5px 0 0;letter-spacing:.5px}header p{margin:6px 0 0;color:#d9e6df}
+.wrap{max-width:1150px;margin:22px auto;padding:0 16px}.hero{border-radius:18px;padding:22px 24px;margin-bottom:18px;color:white;background:linear-gradient(105deg,#06291feF,#0b6947dd),repeating-linear-gradient(135deg,#ffffff10 0 2px,transparent 2px 14px);box-shadow:0 10px 28px #0b3d2918;border:1px solid #d6b65b88;position:relative;overflow:hidden}.hero:after{content:'🏆';position:absolute;right:28px;top:5px;font-size:90px;opacity:.13}.hero h2{margin:0 0 5px;font-size:clamp(20px,4vw,29px);letter-spacing:.5px}.hero p{margin:0;color:#e6f1eb}.hero .hero-tag{display:inline-block;margin-top:12px;padding:5px 10px;border:1px solid #e6c66c;border-radius:99px;color:#f7dc91;font-size:11px;font-weight:800;letter-spacing:1.5px}.quick-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.quick-actions button{border:1px solid #e4c36d;background:#f4d77d;color:#173629;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat,.panel,.nav button{background:var(--white);border:1px solid var(--line);border-radius:14px}
+.stat{padding:16px}.stat b{display:block;font-size:27px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.nav button{padding:10px 14px;white-space:nowrap;font-weight:700;color:var(--muted);cursor:pointer}.nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #193e2a0a}.panel h2{margin:0 0 14px;font-size:20px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:145px}label{font-size:12px;font-weight:750;color:var(--muted)}input,select{width:100%;border:1px solid #cbd8d0;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}button.action{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 15px;font-weight:750;cursor:pointer}button.secondary{background:#e9f1ec;color:var(--green)}button.danger{background:#f8eaea;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{background:#edf4ef;color:#385747;font-size:12px}td.num{text-align:center;font-weight:750}.tablewrap{overflow:auto}
+.score{font-size:22px;font-weight:850;color:var(--green);text-align:center}.badge{display:inline-block;background:#e9f4ed;color:#226443;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:800}
+.hidden{display:none!important}.admin-only{display:none!important}body.is-admin .admin-only{display:initial!important}body.is-admin .admin-only.flex{display:flex!important}body.is-admin .admin-only.row{display:flex!important}body.is-admin .admin-only.block{display:block!important}#adminLogin{max-width:520px}#connectionStatus{font-weight:700}.muted{color:var(--muted);font-size:13px}.empty{padding:22px;text-align:center;color:var(--muted);background:#f8faf8;border-radius:10px}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.match .team:last-child{text-align:right}.match small{display:block;color:var(--muted)}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.mini-stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fbf8}.mini-stat b{display:block;font-size:23px;color:var(--green)}.mini-stat span{font-size:12px;color:var(--muted)}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.file-input{max-width:300px}.note{background:#fff8e5;border:1px solid #efdfad;border-radius:10px;padding:12px;color:#715a1e;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px;border-top:1px solid var(--line);margin-top:28px}.printbar{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 14px}.printbar button{border:1px solid #d6bd78;background:#fff8e5;color:#6e5418;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer}.section-kicker{color:#9b7828;font-size:10px;letter-spacing:2px;font-weight:900;text-transform:uppercase;margin-bottom:5px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{margin-top:14px}.panel{padding:14px}.match{font-size:13px}.crest{width:62px;height:70px}.hero{padding:18px}.hero:after{right:8px;font-size:65px}}@media print{body{background:#fff;color:#000}header{padding:12px 0;background:#fff!important;color:#000;border-bottom:2px solid #b28b2e}header .kicker,header p,.motto,.badge,.nav,.hero,.quick-actions,footer{display:none!important}.wrap{max-width:none;margin:0;padding:0}.panel,.stat{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.page.hidden{display:none!important}.admin-only{display:none!important}body.is-admin .admin-only{display:initial!important}body.is-admin .admin-only.flex{display:flex!important}body.is-admin .admin-only.row{display:flex!important}body.is-admin .admin-only.block{display:block!important}#adminLogin{max-width:520px}#connectionStatus{font-weight:700}table{font-size:11px}th,td{padding:6px;border:1px solid #ccc}.stats{grid-template-columns:repeat(4,1fr)}.stat b{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand">
+  <svg class="crest" viewBox="0 0 120 135" role="img" aria-label="Emblème Coupe du Proviseur">
+   <path d="M60 4 L105 22 L101 78 Q96 111 60 130 Q24 111 19 78 L15 22 Z" fill="#073c2a" stroke="#e5bd55" stroke-width="4"/>
+   <path d="M60 12 L96 27 L92 76 Q88 101 60 117 Q32 101 28 76 L24 27 Z" fill="#0b6040" stroke="#f6df9a" stroke-width="1.5"/>
+   <path d="M39 37h42v27H39z" fill="#fff8df" stroke="#d6a93e" stroke-width="2"/>
+   <path d="M60 37v27M43 43h13m-13 6h13m8-6h13m-13 6h13" stroke="#174d38" stroke-width="1.5"/>
+   <path d="M39 19h42v7q0 12-21 12T39 26z" fill="#f0c34f" stroke="#fff0bc" stroke-width="2"/>
+   <path d="M39 22q-15-3-13 13 2 10 14 9M81 22q15-3 13 13-2 10-14 9" fill="none" stroke="#e8bd55" stroke-width="5"/>
+   <path d="M60 4v-3m-5 7 5-6 5 6" stroke="#f5d77c" stroke-width="2" fill="none"/>
+   <path d="M31 83q-15-5-16-21m74 21q15-5 16-21" stroke="#e4b84f" stroke-width="3" fill="none"/>
+   <text x="60" y="82" fill="#fff2c7" font-size="8" font-weight="bold" text-anchor="middle">COUPE DU</text>
+   <text x="60" y="92" fill="#fff2c7" font-size="8" font-weight="bold" text-anchor="middle">PROVISEUR</text>
+   <text x="60" y="105" fill="#f4d477" font-size="8" font-weight="bold" text-anchor="middle">L.B.E.</text>
+  </svg>
+  <div class="header-copy"><div class="kicker">ÉDITION 2026 · GESTION SPORTIVE · VERSION 3</div><h1>COUPE DU PROVISEUR</h1><p>LYCEE BILINGUE D’EBONE</p><div class="motto">Discipline · Fair-play · Excellence</div></div>
+ </div><span class="badge">TABLEAU DE BORD</span></div></header>
+<main class="wrap">
+<section class="stats">
+ <div class="stat"><b id="statMatches">2</b><span>Matchs enregistrés</span></div>
+ <div class="stat"><b id="statGoals">8</b><span>Buts inscrits</span></div>
+ <div class="stat"><b id="statScorers">6</b><span>Buteurs / buteuses</span></div>
+ <div class="stat"><b id="statTeams">4</b><span>Équipes enregistrées</span></div>
+</section>
+<nav class="nav" id="nav">
+ <button class="active" data-page="dashboard">Accueil</button><button data-page="football">⚽ Football</button><button data-page="handball">🤾 Handball</button><button data-page="matches">Résultats & matchs</button><button data-page="teams">Équipes</button><button data-page="scorers">Buteurs</button><button data-page="standings">Classements</button><button data-page="statistics">Statistiques</button><button data-page="draw">Tirage & calendrier</button><button data-page="admin">Administration</button>
+</nav>
+<section id="dashboard" class="page">
+ <div class="hero"><div class="section-kicker">Le rendez-vous du sport scolaire</div><h2>Une compétition, un esprit, une famille !</h2><p>Le centre officiel de suivi des rencontres, des performances et des classements du LYCEE BILINGUE D’EBONE.</p><span class="hero-tag">FOOTBALL · HANDBALL · 1ER & 2ND CYCLE</span><div class="quick-actions"><button class="admin-only" onclick="page('matches')">＋ Enregistrer un résultat</button><button class="admin-only" onclick="page('draw')">⚑ Tirage & calendrier</button><button onclick="printReport('dashboard')">⎙ Imprimer le tableau</button></div></div>
+ <div class="panel"><h2>Bienvenue dans le centre de gestion</h2><p>Cette plateforme permet de suivre séparément les deux cycles et les deux disciplines, d’enregistrer les scores et les buteurs, puis de consulter les classements et les statistiques.</p><div class="note">Les résultats sont chargés depuis la base de données en ligne de la Coupe du Proviseur.</div></div>
+ <div class="panel"><h2>Derniers résultats</h2><div id="recentMatches"></div></div>
+</section>
+<section id="football" class="page hidden">
+ <div class="panel"><h2>⚽ Championnat de football</h2><p class="muted">Suivi des rencontres, des équipes et des performances en football.</p><div class="row"><div class="field"><label>Cycle</label><select id="footballCycle"><option value="Tous">Tous les cycles</option><option>1er cycle</option><option>2nd cycle</option></select></div></div><div id="footballSummary" class="mini-grid"></div></div>
+ <div class="panel"><h2>Résultats de football</h2><div id="footballMatches"></div></div><div class="panel"><h2>Classement du football</h2><div id="footballStandings"></div></div><div class="panel"><h2>Meilleurs buteurs du football</h2><div id="footballScorers"></div></div>
+</section>
+<section id="handball" class="page hidden">
+ <div class="panel"><h2>🤾 Championnat de handball</h2><p class="muted">Espace réservé au suivi des rencontres et performances en handball.</p><div class="row"><div class="field"><label>Cycle</label><select id="handballCycle"><option value="Tous">Tous les cycles</option><option>1er cycle</option><option>2nd cycle</option></select></div></div><div id="handballSummary" class="mini-grid"></div></div>
+ <div class="panel"><h2>Résultats de handball</h2><div id="handballMatches"></div></div><div class="panel"><h2>Classement du handball</h2><div id="handballStandings"></div></div><div class="panel"><h2>Meilleurs buteurs du handball</h2><div id="handballScorers"></div></div>
+</section>
+<section id="matches" class="page hidden">
+ <div class="panel"><h2>Enregistrer un match</h2>
+ <form id="matchForm" class="row admin-only">
+  <div class="field"><label>Discipline</label><select id="mSport"><option>Football</option><option>Handball</option></select></div>
+  <div class="field"><label>Cycle</label><select id="mCycle"><option>1er cycle</option><option>2nd cycle</option></select></div>
+  <div class="field"><label>Poule</label><input id="mPool" placeholder="Ex. A"></div>
+  <div class="field"><label>Équipe A</label><input id="mA" required></div>
+  <div class="field"><label>Score A</label><input id="mSA" type="number" min="0" required></div>
+  <div class="field"><label>Score B</label><input id="mSB" type="number" min="0" required></div>
+  <div class="field"><label>Équipe B</label><input id="mB" required></div>
+  <div class="field"><label>Date (facultative)</label><input id="mDate" type="date"></div>
+  <button class="action" type="submit">Ajouter le match</button>
+ </form></div>
+ <div class="panel"><h2>Historique des matchs</h2><div class="printbar"><button onclick="printReport('matches')">⎙ Imprimer les résultats</button></div><div id="matchList"></div></div>
+</section>
+<section id="teams" class="page hidden">
+ <div class="panel admin-only block"><h2>Ajouter une équipe</h2><form id="teamForm" class="row">
+ <div class="field"><label>Discipline</label><select id="tSport"><option>Football</option><option>Handball</option></select></div>
+ <div class="field"><label>Cycle</label><select id="tCycle"><option>1er cycle</option><option>2nd cycle</option></select></div>
+ <div class="field"><label>Nom de l’équipe / classe</label><input id="tName" required placeholder="Ex. 3ème"></div>
+ <div class="field"><label>Poule (facultatif)</label><input id="tPool" placeholder="A"></div><button class="action">Ajouter l’équipe</button></form></div>
+ <div class="panel"><h2>Équipes participantes</h2><div id="teamList"></div></div>
+</section>
+<section id="scorers" class="page hidden">
+ <div class="panel"><h2>Ajouter un buteur ou une buteuse</h2><p class="muted">Les totaux des buteurs sont calculés à partir des buts saisis pour chaque match. Les buts inscrits par un joueur ne peuvent pas dépasser le score de son équipe.</p><form id="scorerForm" class="row admin-only">
+ <div class="field"><label>Match</label><select id="sMatch"></select></div><div class="field"><label>Équipe</label><input id="sTeam" required></div><div class="field"><label>Nom du joueur / de la joueuse</label><input id="sName" required></div><div class="field"><label>Nombre de buts</label><input id="sGoals" type="number" min="1" value="1" required></div><button class="action">Ajouter</button></form></div>
+ <div class="panel"><h2>Classement des buteurs et buteuses</h2><div class="printbar"><button onclick="printReport('scorers')">⎙ Imprimer les buteurs</button></div><div class="row"><div class="field"><label>Discipline</label><select id="filterSport"><option>Toutes</option><option>Football</option><option>Handball</option></select></div><div class="field"><label>Cycle</label><select id="filterCycle"><option>Tous</option><option>1er cycle</option><option>2nd cycle</option></select></div></div><div id="scorerList"></div></div>
+</section>
+<section id="standings" class="page hidden">
+ <div class="panel"><h2>Classements</h2><div class="row"><div class="field"><label>Discipline</label><select id="standSport"><option>Football</option><option>Handball</option></select></div><div class="field"><label>Cycle</label><select id="standCycle"><option>1er cycle</option><option>2nd cycle</option></select></div><div class="field"><label>Poule</label><select id="standPool"><option value="">Toutes les poules</option></select></div></div><div class="printbar"><button onclick="printReport('standings')">⎙ Imprimer le classement</button></div><div id="standList"></div><p class="muted">Calcul automatique après chaque résultat terminé : victoire 3 points, nul 1 point, défaite 0 point. Départage : points, différence de buts, buts marqués. Les matchs non terminés ne comptent pas.</p></div>
+</section>
+<section id="statistics" class="page hidden">
+ <div class="panel"><h2>Statistiques générales</h2><div class="row"><div class="field"><label>Discipline</label><select id="statsSport"><option value="Toutes">Toutes</option><option>Football</option><option>Handball</option></select></div><div class="field"><label>Cycle</label><select id="statsCycle"><option value="Tous">Tous</option><option>1er cycle</option><option>2nd cycle</option></select></div></div><div id="statsSummary" class="mini-grid"></div></div>
+ <div class="panel"><h2>Meilleures performances des équipes</h2><div id="teamStats"></div></div><div class="panel"><h2>Performances individuelles</h2><div id="playerStats"></div></div>
+</section>
+<section id="admin" class="page hidden">
+ <div class="panel"><h2>Connexion administrateur</h2><p class="muted">La consultation est publique. Seul l’administrateur peut modifier les données.</p><form id="adminLogin" class="row"><div class="field"><label for="adminPassword">Mot de passe administrateur</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><button class="action" type="submit">Se connecter</button></form><div id="adminStatus" class="muted" aria-live="polite">Vérification de la connexion…</div><button id="logoutBtn" class="action secondary admin-only" type="button" onclick="logoutAdmin()">Se déconnecter</button></div>
+ <div class="panel admin-only block"><h2>Espace Administration</h2><p>Gère les données de la compétition et conserve une copie de sécurité des résultats.</p><div class="admin-actions"><button class="action" type="button" onclick="exportData()">⬇ Exporter une sauvegarde</button><label class="action secondary file-input">Importer une sauvegarde JSON <input id="importFile" type="file" accept="application/json,.json" hidden></label></div><p class="muted">Les modifications sont enregistrées dans la base de données en ligne.</p></div>
+ <div class="panel"><h2>État de la plateforme</h2><p id="connectionStatus" class="muted">Connexion à la base de données…</p><div id="adminSummary" class="mini-grid"></div></div>
+ <div class="panel"><h2>Conseils de gestion</h2><ul><li>Enregistre chaque résultat après validation de la feuille officielle.</li><li>Ajoute les buteurs après chaque rencontre.</li><li>Exporte régulièrement une sauvegarde JSON.</li><li>Ne partage pas une sauvegarde contenant des informations personnelles sans autorisation.</li></ul></div>
+</section>
+<section id="draw" class="page hidden">
+ <div class="panel"><h2>Tirage au sort des poules</h2><div class="row admin-only"><div class="field"><label>Discipline</label><select id="dSport"><option>Football</option><option>Handball</option></select></div><div class="field"><label>Cycle</label><select id="dCycle"><option>1er cycle</option><option>2nd cycle</option></select></div><div class="field"><label>Nombre de poules</label><input id="dPools" type="number" min="1" max="20" value="2"></div><button class="action" id="drawBtn" type="button">Effectuer le tirage</button></div><div id="drawResult"></div></div>
+ <div class="panel"><h2>Calendrier (aller simple)</h2><p class="muted">Génère les confrontations à partir des équipes affectées à une poule.</p><div class="row admin-only"><button class="action secondary" id="calendarBtn" type="button">Générer le calendrier</button></div><div id="calendarResult"></div></div>
+</section>
+<footer>COUPE DU PROVISEUR · LYCEE BILINGUE D’EBONE · Plateforme officielle de suivi</footer>
+</main>
+<script>
+const API_BASE='https://coupe-proviseur-api.fontemmekong.workers.dev';
+let dataLoaded=false; let isAdmin=false;
+const initial={
+ teams:[
+ {sport:'Football',cycle:'1er cycle',name:'6ème',pool:''},
+ {sport:'Football',cycle:'1er cycle',name:'5ème',pool:''},
+ {sport:'Football',cycle:'1er cycle',name:'4ème',pool:''},
+ {sport:'Football',cycle:'1er cycle',name:'Form',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'3ème',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'2nd AC',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'1ère ACD',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'Tle ACD',pool:''}],
+ matches:[
+ {id:1,sport:'Football',cycle:'2nd cycle',pool:'',a:'2nd AC',b:'1ère ACD',sa:4,sb:2,date:'',status:'Terminé'},
+ {id:2,sport:'Football',cycle:'1er cycle',pool:'',a:'6ème',b:'5ème',sa:1,sb:1,date:'',status:'Terminé'}],
+ scorers:[
+ {matchId:1,sport:'Football',cycle:'2nd cycle',team:'2nd AC',name:'Mbella',goals:1},
+ {matchId:1,sport:'Football',cycle:'2nd cycle',team:'2nd AC',name:'Dansi',goals:3},
+ {matchId:1,sport:'Football',cycle:'2nd cycle',team:'1ère ACD',name:'Ebouelle',goals:1},
+ {matchId:1,sport:'Football',cycle:'2nd cycle',team:'1ère ACD',name:'Cousselac',goals:1},
+ {matchId:2,sport:'Football',cycle:'1er cycle',team:'6ème',name:'Epongo',goals:1},
+ {matchId:2,sport:'Football',cycle:'1er cycle',team:'5ème',name:'Matip',goals:1}],
+ draws:[],calendar:[]
+};
+let data=initial;
+data.teams ||= []; data.matches ||= []; data.scorers ||= []; data.draws ||= []; data.calendar ||= [];
+
+// Mise à jour des équipes participantes sans perdre les données déjà enregistrées.
+const officialTeams = [
+ {sport:'Football',cycle:'1er cycle',name:'6ème',pool:''},
+ {sport:'Football',cycle:'1er cycle',name:'5ème',pool:''},
+ {sport:'Football',cycle:'1er cycle',name:'4ème',pool:''},
+ {sport:'Football',cycle:'1er cycle',name:'Form',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'3ème',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'2nd AC',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'1ère ACD',pool:''},
+ {sport:'Football',cycle:'2nd cycle',name:'Tle ACD',pool:''}
+];
+const teamAliases = {'2nde A/C':'2nd AC','Première A/C/D':'1ère ACD'};
+data.matches.forEach(m=>{m.a=teamAliases[m.a]||m.a;m.b=teamAliases[m.b]||m.b;});
+data.scorers.forEach(s=>{s.team=teamAliases[s.team]||s.team;});
+data.teams = data.teams.map(t=>({...t,name:teamAliases[t.name]||t.name}));
+officialTeams.forEach(t=>{
+ if(!data.teams.some(x=>x.sport===t.sport&&x.cycle===t.cycle&&x.name===t.name)) data.teams.push({...t});
+});
+
+async function save(){
+ if(!dataLoaded){alert('Les données en ligne ne sont pas encore chargées. Réessaie dans quelques instants.');return}
+ if(!isAdmin){alert('Seul l’administrateur connecté peut modifier les données.');return}
+ try{const r=await fetch(API_BASE+'/api/data',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw new Error(j.error||'Enregistrement refusé');render();document.getElementById('connectionStatus').textContent='Données enregistrées en ligne.'}
+ catch(err){alert('Échec de l’enregistrement en ligne : '+err.message);}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));}
+function printReport(id){const previous=[...document.querySelectorAll('.page')].map(x=>[x,x.classList.contains('hidden')]);document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==id));window.print();previous.forEach(([el,wasHidden])=>el.classList.toggle('hidden',wasHidden));}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+function matchCard(m){return `<div class="match"><div class="team"><b>${esc(m.a)}</b><small>${esc(m.cycle)} · ${esc(m.sport)}</small></div><div class="score">${m.sa} – ${m.sb}</div><div class="team"><b>${esc(m.b)}</b><small>${esc(m.status||'Terminé')}</small></div></div>`}
+function table(rows,heads){if(!rows.length)return '<div class="empty">Aucune donnée pour le moment.</div>';return `<div class="tablewrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function miniStat(label,value){return `<div class="mini-stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`}
+function filteredMatches(sport,cycle){return data.matches.filter(m=>(sport==='Toutes'||m.sport===sport)&&(cycle==='Tous'||m.cycle===cycle))}
+function completedMatches(sport,cycle){return filteredMatches(sport,cycle).filter(m=>m.status==='Terminé')}
+function matchTeamScore(m,team){return team===m.a?Number(m.sa):team===m.b?Number(m.sb):0}
+function standingsRows(sport,cycle){let ms=completedMatches(sport,cycle);let ts=data.teams.filter(t=>(sport==='Toutes'||t.sport===sport)&&(cycle==='Tous'||t.cycle===cycle));let names=[...new Set([...ts.map(t=>t.name),...ms.flatMap(m=>[m.a,m.b])])];return names.map(name=>{let r={name,mj:0,v:0,n:0,d:0,bp:0,bc:0,pts:0};ms.filter(m=>m.a===name||m.b===name).forEach(m=>{let home=m.a===name,x=+(home?m.sa:m.sb),y=+(home?m.sb:m.sa);r.mj++;r.bp+=x;r.bc+=y;if(x>y){r.v++;r.pts+=3}else if(x===y){r.n++;r.pts++}else r.d++});r.db=r.bp-r.bc;return r}).sort((a,b)=>b.pts-a.pts||b.db-a.db||b.bp-a.bp)}
+function scorersRows(sport,cycle){let a={};data.scorers.filter(x=>(sport==='Toutes'||x.sport===sport)&&(cycle==='Tous'||x.cycle===cycle)).forEach(x=>{let k=[x.name.trim().toLowerCase(),x.team,x.sport,x.cycle].join('|');a[k]??={name:x.name,team:x.team,sport:x.sport,cycle:x.cycle,goals:0};a[k].goals+=Number(x.goals)||0});return Object.values(a).sort((x,y)=>y.goals-x.goals||x.name.localeCompare(y.name,'fr'))}
+function renderDiscipline(sport){let cycle=document.getElementById(sport==='Football'?'footballCycle':'handballCycle').value;let ms=filteredMatches(sport,cycle),sc=scorersRows(sport,cycle),st=standingsRows(sport,cycle);let goals=ms.reduce((n,m)=>n+(+m.sa)+(+m.sb),0);document.getElementById(sport.toLowerCase()+'Summary').innerHTML=[miniStat('Matchs enregistrés',ms.length),miniStat('Buts inscrits',goals),miniStat('Équipes concernées',new Set(ms.flatMap(m=>[m.a,m.b]).concat(data.teams.filter(t=>t.sport===sport&&(cycle==='Tous'||t.cycle===cycle)).map(t=>t.name))).size),miniStat('Buteurs / buteuses',sc.length)].join('');document.getElementById(sport.toLowerCase()+'Matches').innerHTML=table(ms.map(m=>[esc(m.cycle),esc(m.a),`<b>${m.sa} – ${m.sb}</b>`,esc(m.b),esc(m.date||'—')]),['Cycle','Équipe A','Score','Équipe B','Date']);document.getElementById(sport.toLowerCase()+'Standings').innerHTML=table(st.map((x,i)=>[i+1,esc(x.name),x.mj,x.v,x.n,x.d,x.bp,x.bc,x.db,x.pts]),['Rang','Équipe','MJ','V','N','D','BP','BC','DB','Pts']);document.getElementById(sport.toLowerCase()+'Scorers').innerHTML=table(sc.slice(0,10).map((x,i)=>[i+1,esc(x.name),esc(x.team),x.goals]),['Rang','Joueur / joueuse','Équipe','Buts'])}
+function renderStatistics(){let sport=statsSport.value,cycle=statsCycle.value,ms=completedMatches(sport,cycle),sc=scorersRows(sport,cycle),st=standingsRows(sport,cycle),goals=ms.reduce((n,m)=>n+(+m.sa)+(+m.sb),0),wins=ms.filter(m=>m.sa!==m.sb).length;statsSummary.innerHTML=[miniStat('Matchs joués',ms.length),miniStat('Buts inscrits',goals),miniStat('Moyenne de buts / match',ms.length?(goals/ms.length).toFixed(2):'0'),miniStat('Matchs nuls',ms.filter(m=>m.sa===m.sb).length),miniStat('Victoires avec vainqueur',wins),miniStat('Buteurs / buteuses',sc.length)].join('');teamStats.innerHTML=table(st.slice(0,10).map((x,i)=>[i+1,esc(x.name),x.mj,x.v,x.n,x.d,x.bp,x.bc,x.db,x.pts]),['Rang','Équipe','MJ','V','N','D','BP','BC','DB','Pts']);playerStats.innerHTML=table(sc.slice(0,10).map((x,i)=>[i+1,esc(x.name),esc(x.team),esc(x.sport),esc(x.cycle),x.goals]),['Rang','Joueur','Équipe','Discipline','Cycle','Buts'])}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sauvegarde-coupe-du-proviseur.json';a.click();URL.revokeObjectURL(url)}
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const imported=JSON.parse(await f.text());if(!Array.isArray(imported.teams)||!Array.isArray(imported.matches)||!Array.isArray(imported.scorers))throw new Error('Format invalide');if(!confirm('Importer cette sauvegarde et remplacer les données actuelles de ce navigateur ?'))return;data={teams:imported.teams,matches:imported.matches,scorers:imported.scorers,draws:imported.draws||[],calendar:imported.calendar||[]};save();alert('Sauvegarde importée.')}catch(err){alert('Impossible de lire cette sauvegarde JSON.')}finally{e.target.value=''}});
+function render(){
+ const finished= data.matches.filter(m=>m.status==='Terminé');
+ const goals=finished.reduce((sum,m)=>sum+Number(m.sa||0)+Number(m.sb||0),0);
+ document.getElementById('statMatches').textContent=finished.length;
+ document.getElementById('statGoals').textContent=goals;
+ document.getElementById('statScorers').textContent=new Set(data.scorers.map(x=>x.name+'|'+x.cycle+'|'+x.sport)).size;
+ document.getElementById('statTeams').textContent=data.teams.length;
+ document.getElementById('recentMatches').innerHTML=data.matches.slice().reverse().slice(0,5).map(matchCard).join('')||'<div class="empty">Aucun match.</div>';
+ document.getElementById('matchList').innerHTML=table(data.matches.map((m,i)=>isAdmin?[m.id,esc(m.sport),esc(m.cycle),esc(m.a),`<b>${m.sa} – ${m.sb}</b>`,esc(m.b),esc(m.date||'—'),`<button class="action danger" onclick="deleteMatch(${i})">Supprimer</button>`]:[m.id,esc(m.sport),esc(m.cycle),esc(m.a),`<b>${m.sa} – ${m.sb}</b>`,esc(m.b),esc(m.date||'—')]),isAdmin?['N°','Discipline','Cycle','Équipe A','Score','Équipe B','Date','Action']:['N°','Discipline','Cycle','Équipe A','Score','Équipe B','Date']);
+ document.getElementById('teamList').innerHTML=table(data.teams.map((t,i)=>isAdmin?[esc(t.sport),esc(t.cycle),esc(t.name),esc(t.pool||'—'),`<button class="action danger" onclick="deleteTeam(${i})">Supprimer</button>`]:[esc(t.sport),esc(t.cycle),esc(t.name),esc(t.pool||'—')]),isAdmin?['Discipline','Cycle','Équipe','Poule','Action']:['Discipline','Cycle','Équipe','Poule']);
+ const ms=document.getElementById('sMatch');ms.innerHTML=data.matches.map(m=>`<option value="${m.id}">M${m.id} · ${esc(m.a)} ${m.sa}-${m.sb} ${esc(m.b)}</option>`).join('');
+ const fs=document.getElementById('filterSport').value,fc=document.getElementById('filterCycle').value;
+ let sc=data.scorers.filter(x=>(fs==='Toutes'||x.sport===fs)&&(fc==='Tous'||x.cycle===fc));
+ let agg={};sc.forEach(x=>{let k=[x.name.trim().toLowerCase(),x.team,x.sport,x.cycle].join('|');agg[k]??={name:x.name,team:x.team,goals:0,sport:x.sport,cycle:x.cycle};agg[k].goals+=Number(x.goals)||0});
+ document.getElementById('scorerList').innerHTML=table(Object.values(agg).sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name,'fr')).map((x,i)=>[i+1,esc(x.name),esc(x.team),esc(x.sport),esc(x.cycle),`<b>${x.goals}</b>`]),['Rang','Joueur / joueuse','Équipe','Discipline','Cycle','Buts']);
+ renderStandings();
+ renderDiscipline('Football');renderDiscipline('Handball');renderStatistics();
+ document.getElementById('adminSummary').innerHTML=[miniStat('Équipes enregistrées',data.teams.length),miniStat('Matchs terminés',data.matches.filter(m=>m.status==='Terminé').length),miniStat('Buts enregistrés',data.matches.filter(m=>m.status==='Terminé').reduce((n,m)=>n+Number(m.sa||0)+Number(m.sb||0),0)),miniStat('Tirages effectués',data.draws.length)].join('');
+}
+function deleteMatch(i){if(confirm('Supprimer ce match et ses buteurs associés ?')){let id=data.matches[i].id;data.matches.splice(i,1);data.scorers=data.scorers.filter(s=>s.matchId!==id);save()}}
+function deleteTeam(i){if(confirm('Supprimer cette équipe ?')){data.teams.splice(i,1);save()}}
+document.getElementById('matchForm').addEventListener('submit',e=>{e.preventDefault();let m={id:Math.max(0,...data.matches.map(x=>x.id))+1,sport:mSport.value,cycle:mCycle.value,pool:mPool.value.trim(),a:mA.value.trim(),b:mB.value.trim(),sa:Number(mSA.value),sb:Number(mSB.value),date:mDate.value,status:'Terminé'};if(!m.a||!m.b)return alert('Saisis les deux équipes.');if(m.a.toLowerCase()===m.b.toLowerCase())return alert('Les deux équipes doivent être différentes.');if(!Number.isInteger(m.sa)||!Number.isInteger(m.sb)||m.sa<0||m.sb<0)return alert('Les scores doivent être des nombres entiers positifs ou nuls.');data.matches.push(m);data.teams.forEach(t=>{if(t.sport===m.sport&&t.cycle===m.cycle&&[m.a,m.b].includes(t.name)&&m.pool)t.pool=m.pool});e.target.reset();save()});
+document.getElementById('teamForm').addEventListener('submit',e=>{e.preventDefault();let t={sport:tSport.value,cycle:tCycle.value,name:tName.value.trim(),pool:tPool.value.trim()};if(data.teams.some(x=>x.sport===t.sport&&x.cycle===t.cycle&&x.name.toLowerCase()===t.name.toLowerCase()))return alert('Cette équipe existe déjà dans ce championnat.');data.teams.push(t);e.target.reset();save()});
+document.getElementById('scorerForm').addEventListener('submit',e=>{e.preventDefault();let m=data.matches.find(x=>x.id===+sMatch.value);if(!m)return alert('Ajoute d’abord un match.');let team=sTeam.value.trim(),name=sName.value.trim(),goals=Number(sGoals.value);if(team!==m.a&&team!==m.b)return alert('Choisis une équipe qui a participé à ce match.');if(!name||!Number.isInteger(goals)||goals<1)return alert('Vérifie le nom et le nombre de buts.');let already=data.scorers.filter(x=>x.matchId===m.id&&x.team===team).reduce((sum,x)=>sum+Number(x.goals||0),0);let limit=matchTeamScore(m,team);if(already+goals>limit)return alert('Le total des buts attribués aux joueurs de '+team+' dépasserait le score de cette équipe ('+limit+').');data.scorers.push({matchId:m.id,sport:m.sport,cycle:m.cycle,team,name,goals});e.target.reset();save()});
+['filterSport','filterCycle','standSport','standCycle','standPool','footballCycle','handballCycle','statsSport','statsCycle'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+function renderStandings(){
+ let sport=standSport.value,cycle=standCycle.value,pool=standPool.value;
+ let teams=data.teams.filter(t=>t.sport===sport&&t.cycle===cycle&&(!pool||t.pool===pool));
+ let names=[...new Set([...teams.map(t=>t.name),...data.matches.filter(m=>m.sport===sport&&m.cycle===cycle&&(!pool||m.pool===pool)).flatMap(m=>[m.a,m.b])])];
+ let rows=names.map(name=>{let s={name,mj:0,v:0,n:0,d:0,bp:0,bc:0,pts:0};data.matches.filter(m=>m.sport===sport&&m.cycle===cycle&&m.status==='Terminé'&&(!pool||m.pool===pool)&&(m.a===name||m.b===name)).forEach(m=>{let home=m.a===name,forg=home?+m.sa:+m.sb,against=home?+m.sb:+m.sa;s.mj++;s.bp+=forg;s.bc+=against;if(forg>against){s.v++;s.pts+=3}else if(forg===against){s.n++;s.pts++}else s.d++});s.db=s.bp-s.bc;return s}).sort((a,b)=>b.pts-a.pts||b.db-a.db||b.bp-a.bp);
+ let pools=[...new Set(teams.map(t=>t.pool).filter(Boolean))];let sel=document.getElementById('standPool'),old=sel.value;sel.innerHTML='<option value="">Toutes les poules</option>'+pools.map(p=>`<option>${esc(p)}</option>`).join('');sel.value=pools.includes(old)?old:'';
+ document.getElementById('standList').innerHTML=table(rows.map((x,i)=>[i+1,esc(x.name),x.mj,x.v,x.n,x.d,x.bp,x.bc,x.db,x.pts]),['Rang','Équipe','MJ','V','N','D','BP','BC','DB','Pts']);
+}
+document.getElementById('drawBtn').addEventListener('click',()=>{let sport=dSport.value,cycle=dCycle.value,n=+dPools.value;let ts=data.teams.filter(t=>t.sport===sport&&t.cycle===cycle);if(ts.length<2)return alert('Ajoute au moins deux équipes à ce championnat avant le tirage.');if(!n||n>ts.length)return alert('Le nombre de poules doit être compris entre 1 et le nombre d’équipes.');let shuffled=ts.slice().sort(()=>Math.random()-.5);shuffled.forEach((t,i)=>t.pool=''+String.fromCharCode(65+(i%n)));data.draws.push({sport,cycle,at:new Date().toISOString(),teams:shuffled.map(t=>({name:t.name,pool:t.pool}))});save();document.getElementById('drawResult').innerHTML='<h3>Répartition obtenue</h3>'+[...new Set(shuffled.map(t=>t.pool))].map(p=>`<p><b>Poule ${p}</b> : ${shuffled.filter(t=>t.pool===p).map(t=>esc(t.name)).join(', ')}</p>`).join('')});
+document.getElementById('calendarBtn').addEventListener('click',()=>{let sport=dSport.value,cycle=dCycle.value,ts=data.teams.filter(t=>t.sport===sport&&t.cycle===cycle&&t.pool);if(ts.length<2)return alert('Effectue d’abord le tirage des poules.');let games=[];[...new Set(ts.map(t=>t.pool))].forEach(p=>{let a=ts.filter(t=>t.pool===p);for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)games.push({sport,cycle,pool:p,a:a[i].name,b:a[j].name})});data.calendar=games;document.getElementById('calendarResult').innerHTML=table(games.map((g,i)=>[i+1,`Poule ${g.pool}`,esc(g.a),esc(g.b)]),['Journée / ordre','Poule','Équipe A','Équipe B'])});
+async function refreshAdminState(){
+ document.body.classList.toggle('is-admin',isAdmin);
+ const status=document.getElementById('adminStatus');
+ status.textContent=isAdmin?'Session administrateur active.':(dataLoaded?'Mode consultation : modifications réservées à l’administrateur.':'Chargement des données…');
+ const pw=document.getElementById('adminPassword'); if(pw)pw.disabled=isAdmin;
+}
+async function bootstrap(){
+ const status=document.getElementById('connectionStatus');
+ try{
+  const r=await fetch(API_BASE+'/api/data',{method:'GET',credentials:'include'});
+  if(!r.ok)throw new Error('API indisponible (HTTP '+r.status+')');
+  const remote=await r.json();
+  if(!remote||!Array.isArray(remote.teams)||!Array.isArray(remote.matches)||!Array.isArray(remote.scorers))throw new Error('Réponse de la base de données invalide');
+  data={teams:remote.teams,matches:remote.matches,scorers:remote.scorers,draws:Array.isArray(remote.draws)?remote.draws:[],calendar:Array.isArray(remote.calendar)?remote.calendar:[]};
+  // Normalize known legacy team labels without inventing or deleting records.
+  data.matches.forEach(m=>{m.a=teamAliases[m.a]||m.a;m.b=teamAliases[m.b]||m.b});
+  data.scorers.forEach(x=>x.team=teamAliases[x.team]||x.team);
+  data.teams.forEach(t=>t.name=teamAliases[t.name]||t.name);
+  dataLoaded=true;
+  const auth=await fetch(API_BASE+'/api/auth',{credentials:'include'});
+  const authData=await auth.json().catch(()=>({})); isAdmin=!!(auth.ok&&authData.admin);
+  status.textContent='Connexion réussie : données chargées depuis la base en ligne.';
+  await refreshAdminState(); render();
+ }catch(err){
+  dataLoaded=false;isAdmin=false;await refreshAdminState();
+  status.textContent='Impossible de charger les données en ligne : '+err.message+'. Réessaie plus tard.';
+  document.getElementById('recentMatches').innerHTML='<div class="empty">Les données ne sont pas disponibles. Recharge la page lorsque la connexion sera rétablie.</div>';
+  document.getElementById('adminStatus').textContent='Connexion à la base de données impossible.';
+ }
+}
+document.getElementById('adminLogin').addEventListener('submit',async e=>{
+ e.preventDefault();const password=document.getElementById('adminPassword').value;const status=document.getElementById('adminStatus');status.textContent='Connexion en cours…';
+ try{const r=await fetch(API_BASE+'/api/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw new Error(j.error||'Mot de passe incorrect');const a=await fetch(API_BASE+'/api/auth',{credentials:'include'});const aj=await a.json().catch(()=>({}));if(!a.ok||!aj.admin)throw new Error('La session administrateur n’a pas pu être vérifiée');isAdmin=true;document.getElementById('adminPassword').value='';await refreshAdminState();render();document.getElementById('connectionStatus').textContent='Administrateur connecté. Les modifications seront enregistrées en ligne.';}
+ catch(err){isAdmin=false;await refreshAdminState();status.textContent='Connexion refusée : '+err.message;}
+});
+async function logoutAdmin(){try{await fetch(API_BASE+'/api/logout',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'});}catch(e){}isAdmin=false;await refreshAdminState();render();}
+bootstrap();
+</script>
+</body></html>
